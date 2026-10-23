@@ -1,4 +1,5 @@
 import servicesData from '@/data/servicesData'
+import indexServicesData from '@/data/indexServicesData'
 import { PageSEO } from '@/components/SEO'
 import Card from '@/components/Card'
 import siteMetadata from '@/data/siteMetadata'
@@ -24,6 +25,13 @@ export default function Services() {
             Building expertise in-house takes time and resources. I can help you get started much
             faster.
           </p>
+        </div>
+        <div className="container py-8">
+          <div className="flex flex-wrap -m-4">
+            {indexServicesData.map((d) => (
+              <Card key={d.title} title={d.title} description={d.description} />
+            ))}
+          </div>
         </div>
         {/* Trusted by top companies section */}
         <div className="py-8 ">

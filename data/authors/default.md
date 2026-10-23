@@ -1,8 +1,8 @@
 ---
 name: Lukasz Gornicki
 avatar: /static/images/avatar.png
-occupation: Independent Open Source Maintainer
-company: Available for Hire
+occupation: Open Source Maintainer
+company: Open Source Europe
 email: lpgornicki@gmail.com
 twitter: https://twitter.com/derberq
 linkedin: https://www.linkedin.com/in/lukasz-gornicki-a621914/
@@ -19,21 +19,23 @@ Everyone needs a role model—someone to inspire or spark that first sense of pu
 
 ## Now
 
-Today, I work full-time on open-source projects, focusing on community-driven initiatives. This adventure began in February 2020, and I’ve never looked back. My primary focus is on the [AsyncAPI Initiative](https://www.asyncapi.com/), where I serve as a maintainer, a member of the Technical Steering Committee, and the Executive Director.
+I have worked full-time on open source since February 2020. For years, my main focus was the [AsyncAPI Initiative](https://www.asyncapi.com/), where I was the Executive Director. I’m still one of its maintainers and a member of the Technical Steering Committee.
 
-In addition to my technical work, I’m passionate about educating people on the value of open-source—teaching companies how they can get involved and why investing in open-source is a crucial decision for their future success.
+I tried to make a living as an independent AsyncAPI maintainer and consultant, and it burned me out. On the way, I learned something about myself: it’s much easier for me to fight for others than for myself.
+
+So today, most of my energy goes to [Open Source Europe](https://opensourceeurope.org/). There, I fight for other open source projects, to help them get funding and grow.
 
 ## For Hire
 
 ### AsyncAPI Expert
 
-I have hands-on experience with AsyncAPI, having previously used it as a product owner responsible for building an Event Catalog. For the past four years, I’ve been one of the maintainers of the AsyncAPI specification and have contributed to several AsyncAPI-related tools. My primary focus is code generation, where I play a key role in advancing the development of the [AsyncAPI Generator](https://github.com/asyncapi/generator), which has become the most popular AsyncAPI tool based on GitHub stars.
+I have hands-on experience with AsyncAPI, having previously used it as a product owner responsible for building an Event Catalog. Since 2020, I’ve been one of the maintainers of the AsyncAPI specification and have contributed to several AsyncAPI-related tools. My primary focus is code generation, where I play a key role in advancing the development of the [AsyncAPI Generator](https://github.com/asyncapi/generator), which has become the most popular AsyncAPI tool based on GitHub stars.
 
 I possess an in-depth understanding of the AsyncAPI specification, organizational processes, and the entire tooling ecosystem. I can provide expert consulting services, offering valuable insights and guidance for projects using AsyncAPI.
 
 ### Open Source Expert
 
-I’ve been actively involved in open source for over a decade, with more than four years as a full-time maintainer. I’ve had the unique experience of driving open-source-focused development within a corporate environment, collaborating closely with internal OSPOs as an open-source ambassador. This has involved pushing boundaries, educating teams, and ensuring the organization was fully immersed in the open-source culture.
+I’ve been actively involved in open source for over a decade, with full-time maintainer work since 2020. I’ve had the unique experience of driving open-source-focused development within a corporate environment, collaborating closely with internal OSPOs as an open-source ambassador. This has involved pushing boundaries, educating teams, and ensuring the organization was fully immersed in the open-source culture.
 
 On the flip side, I’ve also worked with external companies, understanding their needs and helping them to support open-source in meaningful ways. I can assist your company in establishing a strong open-source culture, helping you understand how open-source works, and showing why it’s a worthwhile investment for long-term success.
 

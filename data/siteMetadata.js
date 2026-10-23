@@ -3,7 +3,7 @@ const siteMetadata = {
   author: 'Lukasz Gornicki',
   headerTitle: 'Brain Fart',
   description:
-    'Accelerate your business growth with expert consulting and tailored solutions. Trusted by top companies like Postman, HDI, and SAP, we specialize in helping you build expertise faster, saving you time and resources. AsyncAPI? Open source? We got you covered.',
+    'A blog about open source: how it works, who keeps it alive, and how it gets funded. Written by Lukasz Gornicki, AsyncAPI maintainer and part of Open Source Europe.',
   language: 'en-us',
   theme: 'system', // system, dark or light
   siteUrl: 'https://www.brainfart.dev/',
