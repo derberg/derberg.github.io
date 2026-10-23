@@ -14,6 +14,10 @@
   @apply pt-8 mt-12 border-t border-gray-200 dark:border-gray-700;
 }
 
+.pull-quote a {
+  @apply text-primary-500 hover:text-primary-600 dark:hover:text-primary-400;
+}
+
 .csl-entry {
   @apply my-5;
 }

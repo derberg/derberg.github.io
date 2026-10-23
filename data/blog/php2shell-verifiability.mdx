@@ -1,0 +1,202 @@
+---
+title: 'PHP2Shell: The Safest Software Is the One You Can Verify and Fix'
+date: 2026-10-23 09:00:00Z
+lastmod: '2026-10-23'
+tags: ['open-source']
+draft: false
+summary: 'What the October 2026 PHP2Shell crisis teaches us about open source security, and how the same crisis could look if PHP were closed source.'
+layout: PostSimple
+images: static/images/php2shell/kerckhoffs.png
+---
+
+<KeyPoint>
+
+If your business runs on PHP, [support the PHP Foundation on Open Collective](https://opencollective.com/phpfoundation). This article explains why.
+
+</KeyPoint>
+
+First, a few words about Chainguard[^techzine]<sup>,</sup>[^itdaily]. I will not use this article to bash them, even though what they did gave the whole community many reasons to. This article is about something else, but they definitely deserved the pushback from the community.
+
+Instead, let me start with something much older. In 1883, the Dutch cryptographer Auguste Kerckhoffs wrote a list of rules for military codes. One of them describes this whole story better than I can:
+
+<PullQuote author="Auguste Kerckhoffs" year="1883">
+
+A system must not require secrecy, and it must be able to fall into the hands of the enemy without inconvenience.[^kerckhoffs]
+
+</PullQuote>
+
+In simple words: a good system must not depend on keeping its design secret. More than 140 years later, PHP2Shell is a good reminder why. PHP's code was never a secret, so when the bugs were found, everyone could see them, check them, and fix them.
+
+PHP runs on about 70% of all websites whose server language we know[^tenable]<sup>,</sup>[^journal]. So this problem is much bigger than one project.
+
+In this article, I look at how the bugs were found and fixed. Then I imagine how the same crisis could look if PHP were a closed, proprietary product.
+
+<KeyPoint>
+
+I argue that the safest software is the software anyone can verify and fix. Today, that mostly means open source.
+
+</KeyPoint>
+
+<TOCInline toc={props.toc} toHeading={3} />
+
+## What happened
+
+On October 21, 2026, the PHP project released fixes for two critical security bugs. In some conditions, both bugs let an attacker run their own code on a server without logging in[^php]. Some of the bad code has been in PHP since version 5.4, released in 2012[^sansec]<sup>,</sup>[^cloudflare]<sup>,</sup>[^crowdstrike].
+
+On some common server setups, the attack works before the website's own code even starts. So it does not matter how well the WordPress, Laravel, or Drupal site is protected[^php].
+
+I have never seen governments react like this before. The US NSA said that websites should go offline if they cannot be updated right away. The UK NCSC and CERT-EU also sent out warnings. CERT-EU said to cut vulnerable websites off from the public internet until the fix is installed[^wiki]<sup>,</sup>[^tenable].
+
+The Polish army's cyber unit told everyone who uses PHP to update immediately[^woc].
+
+Finland took all its public government websites offline. France did the same with the websites of its Ministry of the Interior and its regional offices. Organizations in Denmark and the Netherlands did the same, including the Dutch government portal Overheid.nl. Japan's cybersecurity office asked everyone to update immediately, and Ireland's cybersecurity center sent out a warning[^wiki]<sup>,</sup>[^journal]. Some services of the Wikimedia Foundation and the Internet Archive also went offline.
+
+Even I felt the panic. I wrote to friends who run the website of a local school and told them about the problem. I did not want them to wake up the next day and find out that someone had used the bug to play a joke on the school's website.
+
+## An open process: audit, coalition, correction
+
+The first signs of one of the bugs appeared in 2024, during PHP's first external security review in years. The Sovereign Tech Agency paid for it, OSTIF organized it, and the security company Quarkslab did the work.
+
+A PHP developer noticed the problem while fixing another bug from that review[^php]. At that time, nobody knew how to attack through it, and the team could not agree on how to fix it. This delay cost a lot later.
+
+In May 2026, the PHP Foundation created a new security team, paid for by a grant from Alpha-Omega[^est]. Alpha-Omega also helped check PHP with Anthropic's AI model Claude Mythos, and the team started using OpenAI's tool Daybreak Red to check bug reports.
+
+On July 30, the security research company Calif started a review of PHP as part of an OpenAI program called Patch the Planet. On August 11, Calif showed a working attack based on the same bug from 2024. On the same day, OpenAI reported the same bug on its own. The company Wiz reported it on August 24. The security company Trail of Bits also reviewed PHP[^php]<sup>,</sup>[^wiki].
+
+<KeyPoint>
+
+This is the first advantage of open source code. In just a few weeks, several companies checked the same code on their own and found the same problem. None of them had to ask anyone for permission, because the code is public.
+
+</KeyPoint>
+
+The way the bugs became public was chaotic. Details leaked a day early, a video of a working attack was published by mistake, Chainguard released the fix too early, and attackers started right away[^php]<sup>,</sup>[^wiki].
+
+What helped was that everything happened in public. Some people shared a simple settings change as a fix. Independent experts could read the code and show that it was not enough[^tenable].
+
+Many websites still run old PHP versions that no longer get updates. The PHP project published backports for some of those versions too. Linux systems and hosting companies also made their own fixes for old versions. For example, Ubuntu released fixed packages even for PHP 5.5 and 7.0 on its oldest systems, and CloudLinux did the same for cPanel servers with PHP 5.2 and newer[^ubuntu]<sup>,</sup>[^cloudlinux]. Nobody had to wait for one company to decide if old versions were worth saving.
+
+## Old rules that still apply
+
+Kerckhoffs, whom I quoted at the beginning, wrote his rule for military codes, but it works for software too. Later, Claude Shannon said it in a shorter way: "the enemy knows the system". In 1999, Bruce Schneier said the same about security software:
+
+<PullQuote author="Bruce Schneier" year="1999">
+
+A proprietary algorithm, no matter who designed it and who was paid under NDA to evaluate it, is much riskier than a public algorithm.[^schneier]
+
+</PullQuote>
+
+In simple words: secret code is more dangerous than public code, even if famous experts wrote it or checked it.
+
+His reason was that "before an algorithm can really be considered secure, it needs to be examined by many experts over the course of years". For him, open source is "smart engineering practice"[^schneier].
+
+Still, the bug from 2024 was in public code, and it waited almost two years for a fix.
+
+<KeyPoint>
+
+Open source alone does not make software secure. What it gives you is verifiability: anyone can look, check, fix, and publish a patch.
+
+</KeyPoint>
+
+The PHP Foundation's public post-mortem shows this well. The foundation openly said that the delay was "a structural failure", because a consensus-based process blocked the decision for months. Now they will decide by majority vote[^php].
+
+A company with closed source rarely says something like this in public. The Microsoft example below shows why.
+
+## What if PHP were closed source
+
+This part is my own opinion, but each point is based on data about how companies with closed source behave.
+
+### Who would find the bug first
+
+Companies with closed source do pay for security research. Google, Microsoft, and Apple run bug bounty programs and pay people who report security bugs. But these people cannot read the code. They can only test the finished program from the outside and look for ways to break it. Only the company can let experts read the code, and then it decides what the public learns about it.
+
+Someone would still find the bug, but probably not someone who reports it. There is a whole market for unknown security bugs, called zero-days. Some companies buy these bugs from researchers and sell ready-to-use attacks based on them, called exploits, mostly to governments. One of the best known was Zerodium. In 2025, it replaced its website with a single page that shows only an encryption key, so it seems to have gone underground[^zerodium-wiki]. Similar companies, like Crowdfense, are still active[^brokers]<sup>,</sup>[^techcrunch]<sup>,</sup>[^crowdfense]. Their buyers use the bugs in secret and do not report them. A bug like PHP2Shell would be worth a fortune there, and nobody would tell the company that owns the code.
+
+There is a well-known example of this. The US NSA knew about a bug in Windows for more than five years, kept it secret, and used it. In 2017, the NSA's tools leaked, and criminals used the same bug in the WannaCry attack. It hit computers in 150 countries and caused more than \$8 billion in damage[^eternalblue].
+
+When code is secret, people with enough money to study the compiled program have the advantage. Everyone who needs to protect their servers is left in the dark.
+
+PHP already saw how open code helps against attackers. In 2021, someone broke into PHP's code server and secretly added harmful code. That code even mentioned Zerodium. Because the code was public, people saw the harmful changes and removed them within hours[^bleeping].
+
+### Silent patching
+
+The security company Rapid7 writes that many companies fix security bugs without telling anyone, because they hope this makes attacks harder. It does the opposite. Attackers can compare the old and the new version of the program and find the change.
+
+Rapid7 says that silent patching is like telling the bug only to a small group of people, and most of them want to hurt you. At the same time, the people who run the servers do not know that they must update right away[^rapid7].
+
+And there is not much time. According to the security company Mandiant, attackers needed on average 63 days to use a new bug in 2018–2019. In 2023, they needed only 5 days[^mandiant]. Anthropic shows that AI makes it even faster to find what changed between two versions[^anthropic].
+
+With PHP2Shell, the PHP project, the NSA, and CERT-EU all warned clearly, so everyone knew from day one that updating was urgent.
+
+### End-of-life versions
+
+When a company stops supporting an old version, it can make money from it. Official support for Windows 10 ended in October 2025. Since then, businesses must pay Microsoft for security updates. The first year costs \$61 per computer, and the price doubles every year, so the second year costs \$122[^esu].
+
+With open source, nobody can stop you from fixing an old version. You can do it yourself, or pay a company that does it for you. For old PHP versions, for example, companies like TuxCare and Zend sell security fixes after official support ends[^tuxcare]<sup>,</sup>[^zend]. And if you do not like one company, you can choose another.
+
+### Trust
+
+A US government cybersecurity board looked at how Chinese hackers broke into Microsoft in 2023. It said that the attack "should never have happened" and was the result of "a cascade of security failures"[^csrb].
+
+Microsoft also told the public how the hackers got in. Soon after, it turned out that Microsoft could not prove this. Still, Microsoft corrected its public explanation more than six months later, and only after the cybersecurity board pushed it to do so[^cyberscoop]. Nobody outside Microsoft could check what really happened. With closed systems, you can only trust what the company says.
+
+With PHP2Shell, everything was public, from the fixes in the code to the post-mortem.
+
+## Who answers when something breaks
+
+Two weeks before PHP2Shell, I spoke at [Open Source Conference Luxembourg](https://pretalx.com/open-source-conference-luxembourg-2026/talk/ETANAX/) together with Florence Njeri. We are both maintainers of the [AsyncAPI Generator](https://github.com/asyncapi/generator). We talked about two supply chain attacks that hit AsyncAPI in the last 12 months.
+
+We did not want to show only the technical details. We wanted to share the real story: who actually responds when a security problem hits an open source project, and how fragile that is. In the case of AsyncAPI, these are all volunteers. When an attack happens, they still have their day jobs and their everyday stress, and on top of that, they try to keep the project safe.
+
+PHP2Shell is simply a much bigger version of the same story. It is not the only one, it is not the first one, and it will surely not be the last one.
+
+## Takeaways
+
+Open source has bugs like any other software. But when a bug appears, open source gives everyone the tools to find it, understand it, and fix it. With closed source, only the company that owns the code has these tools. Public code takes away the advantage that secret code gives to attackers.
+
+This crisis also showed how little money goes into the software that runs the internet. The PHP Foundation got about \$731,000 in 2025[^transparency]. According to The Guardian, it has only 13 full-time and part-time employees and depends on financial contributions[^guardian]. Now let me remind you what I mentioned at the beginning: PHP runs on about 70% of all websites whose server language we know. Banks and governments depend on this work.
+
+<KeyPoint>
+
+If your business runs on PHP, help the people who keep it safe and [support the PHP Foundation on Open Collective](https://opencollective.com/phpfoundation).
+
+</KeyPoint>
+
+The review paid by the Sovereign Tech Agency and the grants from Alpha-Omega are the first examples of money that helped here.
+
+Turning off servers was the right decision this time. But it should not become a habit. It should be a one-time lesson that makes us all sit together and finally do something about open source funding.
+
+At [Open Source Europe](https://opensourceeurope.org/), we want to be part of this and help explore different options.
+
+Open code is the first step to security. To be enough, it needs regular money.
+
+[^php]: PHP Foundation, [Today's PHP Security Release, and How We're Strengthening PHP Security](https://thephp.foundation/blog/2026/10/21/todays-php-security-release-and-how-were-strengthening-php-security/)
+[^techzine]: Techzine, [PHP accuses Chainguard in PHP2shell](https://www.techzine.eu/news/security/145182/php-accuses-chainguard-in-php2shell/)
+[^itdaily]: ITdaily, [PHP Foundation angered by 'clumsy' disclosure of vulnerabilities](https://itdaily.com/blogs/software/php-angry-clumsy-announcement/)
+[^tenable]: Tenable, [php2shell: Frequently asked questions about critical PHP remote code execution vulnerabilities](https://www.tenable.com/blog/php2shell-cve-2026-109618-cve-2026-109619-frequently-asked-questions-about-critical-php-remote)
+[^journal]: The Journal, [Number of websites taken down across Europe in response to global cybersecurity alert](https://www.thejournal.ie/php-internet-websites-down-7200839-Oct2026/)
+[^sansec]: Sansec, [PHP2Shell: Critical PHP RCE](https://sansec.io/research/php2shell)
+[^cloudflare]: Cloudflare, [Cloudflare deploys protections against php2shell vulnerability](https://blog.cloudflare.com/php-vulnerabilities-waf-protection)
+[^crowdstrike]: CrowdStrike, [CrowdStrike Protects Customers from Threats Delivered via PHP2Shell](https://www.crowdstrike.com/en-us/blog/crowdstrike-protects-customers-from-php-rce-zero-days/)
+[^wiki]: Wikipedia, [PHP2Shell](https://en.wikipedia.org/wiki/PHP2Shell)
+[^woc]: Polish Cyberspace Defense Forces, [Warning about CVE-2026-109618 and CVE-2026-109619 (in Polish)](https://x.com/CyberWojska/status/2112978318278435068)
+[^est]: PHP Foundation, [Announcing the Ecosystem Security Team](https://thephp.foundation/blog/2026/05/18/announcing-ecosystem-security-team/)
+[^ubuntu]: Ubuntu, [php2shell (CVE-2026-109618 and CVE-2026-109619) – PHP critical vulnerability fixes available](https://ubuntu.com/blog/php2shell-vulnerability-fixes-available)
+[^cloudlinux]: CloudLinux, [PHP CVE-2026-109618 and CVE-2026-109619: CloudLinux Package Status and Imunify360 Protection](https://blog.cloudlinux.com/php-cve-2026-109618-and-cve-2026-109619)
+[^kerckhoffs]: Wikipedia, [Kerckhoffs's principle](https://en.wikipedia.org/wiki/Kerckhoffs%27s_principle)
+[^schneier]: Bruce Schneier, [Open Source and Security, Crypto-Gram, September 1999](https://www.schneier.com/crypto-gram/archives/1999/0915.html)
+[^brokers]: 9to5Mac, [Here's how much zero-day hacks for iPhone, iMessage, and more are worth](https://9to5mac.com/2024/04/06/iphone-security-hacks-zero-day-payments/)
+[^zerodium-wiki]: Wikipedia, [Zerodium](https://en.wikipedia.org/wiki/Zerodium)
+[^techcrunch]: TechCrunch, [New zero-day startup offers \$20 million for tools that can hack any smartphone](https://techcrunch.com/2025/08/20/new-zero-day-startup-offers-20-million-for-tools-that-can-hack-any-smartphone)
+[^crowdfense]: Crowdfense, [Blog](https://www.crowdfense.com/blog/)
+[^eternalblue]: Wikipedia, [EternalBlue](https://en.wikipedia.org/wiki/EternalBlue)
+[^bleeping]: BleepingComputer, [PHP's Git server hacked to add backdoors to PHP source code](https://bleepingcomputer.com/news/security/phps-git-server-hacked-to-add-backdoors-to-php-source-code)
+[^rapid7]: Rapid7, [The Hidden Harm of Silent Patches](https://www.rapid7.com/blog/post/2022/06/06/the-hidden-harm-of-silent-patches/)
+[^mandiant]: Help Net Security, [Defenders must adapt to shrinking exploitation timelines](https://www.helpnetsecurity.com/2024/10/16/time-to-exploit-vulnerabilities-2023/)
+[^anthropic]: Anthropic Red Team, [N-days](https://red.anthropic.com/2026/n-days/)
+[^esu]: Microsoft Learn, [Extended Security Updates (ESU) program for Windows 10](https://learn.microsoft.com/en-us/windows/whats-new/extended-security-updates)
+[^tuxcare]: TuxCare, [Extended Lifecycle Support for PHP](https://tuxcare.com/extended-lifecycle-support/php/)
+[^zend]: Zend, [PHP Long Term Support](https://www.zend.com/LTS)
+[^csrb]: TechTarget, [Cyber Safety Review Board slams Microsoft security failures](https://www.techtarget.com/cybersecurity/news/366577765/Cyber-Safety-Review-Board-slams-Microsoft-security-failures)
+[^cyberscoop]: CyberScoop, [Cyber review board blames cascading Microsoft failures for Chinese hack](https://cyberscoop.com/microsoft-csrb-china-hacking/)
+[^guardian]: The Guardian, [What is PHP, and how bad is the computer language flaw causing website shutdowns globally?](https://www.theguardian.com/technology/2026/oct/22/what-is-php-computer-language-flaw-causing-global-website-shutdowns)
+[^transparency]: PHP Foundation, [The PHP Foundation Impact and Transparency Report 2025](https://thephp.foundation/blog/2026/05/27/impact-and-transparency-report-2025/)

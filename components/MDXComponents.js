@@ -6,12 +6,16 @@ import YouTube from 'react-youtube-embed'
 import CustomLink from './Link'
 import TOCInline from './TOCInline'
 import Pre from './Pre'
+import PullQuote from './PullQuote'
+import KeyPoint from './KeyPoint'
 import { BlogNewsletterForm } from './NewsletterForm'
 
 export const MDXComponents = {
   YouTube,
   Image,
   TOCInline,
+  PullQuote,
+  KeyPoint,
   a: CustomLink,
   pre: Pre,
   BlogNewsletterForm: BlogNewsletterForm,
