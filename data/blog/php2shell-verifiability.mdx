@@ -53,15 +53,13 @@ Finland took all its public government websites offline. France did the same wit
 
 Even I felt the panic. I wrote to friends who run the website of a local school and told them about the problem. I did not want them to wake up the next day and find out that someone had used the bug to play a joke on the school's website.
 
+This is huge!
+
 ## An open process: audit, coalition, correction
 
-The first signs of one of the bugs appeared in 2024, during PHP's first external security review in years. The Sovereign Tech Agency paid for it, OSTIF organized it, and the security company Quarkslab did the work.
+The first signs of one of the bugs appeared in 2024, during an external security review of PHP paid for by the German Sovereign Tech Agency. At that time, nobody knew how to attack through it, and the team could not agree on how to fix it[^php].
 
-A PHP developer noticed the problem while fixing another bug from that review[^php]. At that time, nobody knew how to attack through it, and the team could not agree on how to fix it. This delay cost a lot later.
-
-In May 2026, the PHP Foundation created a new security team, paid for by a grant from Alpha-Omega[^est]. Alpha-Omega also helped check PHP with Anthropic's AI model Claude Mythos, and the team started using OpenAI's tool Daybreak Red to check bug reports.
-
-On July 30, the security research company Calif started a review of PHP as part of an OpenAI program called Patch the Planet. On August 11, Calif showed a working attack based on the same bug from 2024. On the same day, OpenAI reported the same bug on its own. The company Wiz reported it on August 24. The security company Trail of Bits also reviewed PHP[^php]<sup>,</sup>[^wiki].
+In 2026, the PHP Foundation created a new security team with a grant from Alpha-Omega[^est]. Several companies also checked PHP on their own, some with the help of AI. In August, the security research company Calif and OpenAI reported the same bug on the same day, and Wiz followed two weeks later[^php]<sup>,</sup>[^wiki].
 
 <KeyPoint>
 
@@ -69,11 +67,9 @@ This is the first advantage of open source code. In just a few weeks, several co
 
 </KeyPoint>
 
-The way the bugs became public was chaotic. Details leaked a day early, a video of a working attack was published by mistake, Chainguard released the fix too early, and attackers started right away[^php]<sup>,</sup>[^wiki].
+The way the bugs became public was chaotic. Details leaked early, and attackers started right away[^php]<sup>,</sup>[^wiki]. But everything happened in public. When people shared a simple settings change as a fix, independent experts could read the code and show that it was not enough[^tenable].
 
-What helped was that everything happened in public. Some people shared a simple settings change as a fix. Independent experts could read the code and show that it was not enough[^tenable].
-
-Many websites still run old PHP versions that no longer get updates. The PHP project published backports for some of those versions too. Linux systems and hosting companies also made their own fixes for old versions. For example, Ubuntu released fixed packages even for PHP 5.5 and 7.0 on its oldest systems, and CloudLinux did the same for cPanel servers with PHP 5.2 and newer[^ubuntu]<sup>,</sup>[^cloudlinux]. Nobody had to wait for one company to decide if old versions were worth saving.
+Many websites still run old PHP versions that no longer get updates. The PHP project, Linux systems like Ubuntu, and hosting companies made fixes for many of them too[^wiki]<sup>,</sup>[^ubuntu]<sup>,</sup>[^cloudlinux]. Nobody had to wait for one company to decide if old versions were worth saving.
 
 ## Old rules that still apply
 
