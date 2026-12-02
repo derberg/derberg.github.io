@@ -1,0 +1,217 @@
+---
+title: 'Your Project Needs a Bank Account, Not a Foundation (Yet)'
+date: 2026-12-03 09:00:00Z
+lastmod: '2026-12-03'
+tags: ['open-source']
+draft: false
+summary: "Someone wants to give your open source project money, and nobody can legally take it. Before you start your own foundation, try a fiscal host. It's like a dry run."
+layout: PostSimple
+images: static/images/bank-account-not-foundation/cover.png
+---
+
+![Money flows through a fiscal host into your project](/static/images/bank-account-not-foundation/cover.png)
+
+<TOCInline toc={props.toc} toHeading={2} />
+
+## For starter
+
+Before we start, a few words about the hats I wear, because they matter here.
+
+For a few years, I was the executive director of [AsyncAPI](https://www.asyncapi.com/). Fundraising was my job. Making sure the money is handled well was my job too. And AsyncAPI never set up its own foundation. Never needed to.
+
+Now I work at Open Source Europe, which is a fiscal host. So yeah, I'm biased. Keep it in mind while reading.
+
+## The money is there
+
+There is money in open source. Not enough, of course, but it is there.
+
+The problem is how to actually receive it. You work on a project alone, or with a bunch of people. Worse, people from different countries, even different continents. So where should the money go?
+
+I see three sources of money for open source projects. And I mean projects with open governance, where anyone can join and have a say about the future of the project. Not a startup that is open source only on paper.
+
+```
+┌──────────────────────┐  ┌──────────────────────┐  ┌──────────────────────┐
+│      DONATIONS       │  │  CORPORATE SUPPORT   │  │        GRANTS        │
+│                      │  │                      │  │                      │
+│  people who use and  │  │  companies that      │  │  public money and    │
+│  love your project   │  │  depend on your code │  │  private funds       │
+└──────────┬───────────┘  └──────────┬───────────┘  └──────────┬───────────┘
+           │                         │                         │
+           └─────────────────────────┼─────────────────────────┘
+                                     │
+                                     ▼
+                        ┌─────────────────────────┐
+                        │      YOUR PROJECT       │
+                        └─────────────────────────┘
+```
+
+**Donations from individuals.** The most common one. People donate to charities, and they also donate to software they love. [EndeavourOS](https://opencollective.com/endeavouros) collected over €48k on Open Collective through this channel.
+
+**Corporate support.** That's what I was doing at AsyncAPI, knocking on company doors. And AsyncAPI is not the only one. Look at the [PHP Foundation](https://opencollective.com/phpfoundation). JetBrains alone gave them over $500k since 2021.
+
+**Grants.** I hate grants. Not sure what's your feeling about it. But they are out there, and there are lots of them. [The Tor Project](https://opencollective.com/thetorproject-europe), for example, takes euro donations and grants through [Open Source Europe](https://opencollective.com/europe). In January 2025, the Renewable Freedom Foundation sent them a [€34k grant](https://opencollective.com/thetorproject-europe/transactions).
+
+You now have links to three different projects from me. Go ahead and donate to them.
+
+At AsyncAPI, I focused only on corporate support. Please don't follow my mistake. Diversify, like with anything else in life. Work on all three. Then, when one stream dries up, your community is protected from the disruption.
+
+This is exactly what is happening at AsyncAPI right now. Many companies didn't renew their sponsorship, and the community has to adjust its programs and activities. You can read about it in the [October 2026 community update](https://www.asyncapi.com/blog/2026-october-summary).
+
+## Then come the questions
+
+So a company wants to send you money. Or you found a grant that fits. Or users want to donate.
+
+Cool, but:
+
+- Whose bank account should they send the money to?
+- Who signs the grant? Who writes all the reports? Whose name is on the papers?
+- Who keeps the books, so it's clear what money came in and what it was spent on?
+
+That's the boring part. I don't think a single developer started an open source project thinking, one day I'll do bookkeeping, and it's gonna be fun.
+
+If you think this means you need to set up a non-profit, take a step back.
+
+## Fiscal hosting
+
+The solution is out there for years. A fiscal host.
+
+A fiscal host is usually a non-profit that receives and spends money on your project's behalf. It doesn't decide anything about your project. It just gives you a legal frame to collect money and spend it.
+
+The split is pretty clear. The host does the boring part. You do the fun part.
+
+The host:
+
+- gives you a bank account and ways for people to send you money
+- signs grant agreements, and gives companies what their finance team needs, like an invoice or a contribution letter
+- pays your expenses, legally, based on receipts and invoices
+- keeps the books
+
+Your project keeps:
+
+- the code
+- the name
+- the decision what the money is spent on
+
+Development or a flight ticket to a conference, you decide. I always suggest doing it in the open, with your community, but in the end it's your call.
+
+You can also mix things. AsyncAPI keeps its money at [Open Source Collective](https://opencollective.com/asyncapi), but Fran Mendez, the founder, donated the trademark to the Linux Foundation. There is no single right way.
+
+Is it free? No. At Open Source Europe, it's 8% plus payment processor fees for online donations, and 10% for bank transfers and grants. You can see it on the [apply page](https://opencollective.com/europe/apply).
+
+I remember my own first reaction to such fees, years ago. Wow, that is a lot. Then I saw how much work there is behind it, and how many things the fiscal host has to do for every single collective. I did my math, and it was clearly worth it. Compare it with paying an accountant and doing yearly filings for your own non-profit.
+
+## Every transaction public
+
+First, a disclaimer. Not every fiscal host works this way, so check with yours. I'm talking about fiscal hosts that run on Open Collective.
+
+With them, every transaction can be public. Anyone can see what came in and what it paid for. Donors see their money at work. This is the most important part for me, especially in open source.
+
+Who knows that Open Collective is just a platform? Many people think it's a fiscal host. It's not. It's an open source platform for open finances, and many fiscal hosts run their projects on top of it. Some of them are not even about open source, but about humanitarian and social projects.
+
+So the project you donate to might be hosted by a non-profit from the US. Another one by a non-profit from Europe.
+
+The confusion has its history. For years, a company called Open Collective Inc. ran the platform, and some of the big fiscal hosts carried the Open Collective name too. One of them, Open Collective Foundation, [was dissolved in 2024](https://blog.opencollective.com/open-collective-official-statement-ocf-dissolution/), and that confused a lot of people. Open Collective Europe ASBL now operates the Open Source Europe program.
+
+Then, in 2024, the company did an "exit to community". The platform [moved to the Open Finance Consortium (OFiCo)](https://blog.opencollective.com/the-open-collective-platform-is-moving-to-a-community-governed-non-profit), a non-profit founded by fiscal hosts that run on Open Collective and governed by its members.
+
+IMHO Open Collective is one of the most important things that happened to open source in the last years, and we need to preserve it.
+
+## Which host?
+
+I'm biased, remember. But for open source, the two hosts you will meet most are:
+
+```
+┌────────────────────────────────┐    ┌────────────────────────────────┐
+│     OPEN SOURCE COLLECTIVE     │    │       OPEN SOURCE EUROPE       │
+│                                │    │                                │
+│  registered in the US          │    │  registered in Belgium         │
+│  money in US dollars           │    │  money in euros                │
+│  protected by US laws          │    │  protected by EU laws          │
+└────────────────────────────────┘    └────────────────────────────────┘
+```
+
+I'm still a maintainer at AsyncAPI, which is hosted on Open Source Collective. I worked with them for years as an admin of the AsyncAPI collective, and they are amazing people.
+
+At the same time, I work at Open Source Europe now, so of course I advocate for it.
+
+But I don't want to promote one host here. This article is about fiscal hosting in general. Every project should assess on its own where it wants to be hosted.
+
+Your contributors and sponsors are all in the US? Go with Open Source Collective. Your community and donors prefer that their contributions are protected under EU laws? Go with Open Source Europe.
+
+And nothing blocks you from doing what F-Droid does. They have a [dollar collective at Open Source Collective](https://opencollective.com/f-droid) and a [euro collective at Open Source Europe](https://opencollective.com/f-droid-euro). A bank account protected by US laws and one protected by European laws. Completely fine.
+
+## "We need our own foundation"
+
+Now you're gonna say, no, we need our own foundation.
+
+First, look at the PHP Foundation again. Despite the name, it is [not a legal entity at all](https://github.com/ThePHPF/foundation#for-sponsors). It's an initiative, and all its money goes through a fiscal host, [Open Source Collective](https://opencollective.com/opensource). If a project with that name and that kind of money can live without its own legal entity, yours probably can too.
+
+If you still want your own, here is what it means:
+
+- Statutes. When AsyncAPI joined the Linux Foundation, Fran and I spent months on a charter. It was hard work, but it helped us define our open governance rules. The difference is that with your own legal entity, statutes are legal documents. Every later change goes through lawyers and official procedures, not just a pull request.
+- Registration. First you decide in which country. Then you register. Good luck, and lots of patience.
+- A bank account for your non-profit. Someone has to take care of it and be responsible for it.
+- Accountants. Every year.
+
+All of it before you spend a single euro on your project.
+
+## Think of it as a dry run
+
+I honestly don't think you need your own foundation. But if you need encouragement, think about a fiscal host as a dry run.
+
+Don't start big. Don't put yourself through all the work of getting a foundation up and running.
+
+Join a fiscal host, any fiscal host, and try out your vision of the project. Do people really donate? Do companies really want to pay? Can you actually win grants? Does your community really grow that big?
+
+First check if you are able to bring money to your project at all. Only then burn your energy on complex non-profit structures, if ever.
+
+If it grows, let it grow with the fiscal host. At some point, you will know if you need more.
+
+## Now, later or never
+
+So when do you need your own foundation?
+
+**Now**, if you have to sign contracts or hire someone. Like, really hire, not just work with a freelancer. Or you organize a big conference and need to sign contracts for venues and stuff. But who has such needs at the beginning of their project's journey?
+
+**Later**, if your project grows really big and you start thinking: "Hey, maybe we need a foundation."
+
+**Never.** Plenty of projects never create one. AsyncAPI never did, because we simply didn't need it.
+
+And please, don't think like developers do. We have this habit of thinking that some framework will solve our problems. A foundation is not a tool. It won't solve your structure problems. A foundation defines rules, but you can define rules without it. You can have your governance and your charter, like we have at AsyncAPI, without the complex and expensive setup.
+
+## Foundations and fiscal hosts work together
+
+You can have a foundation and a fiscal host at the same time, and there are many ways to combine them. The nicest example I have is Eclipse.
+
+When I think about foundations that are an umbrella for many projects, I think about three: Linux, Eclipse and Apache.
+
+In November 2026, the Eclipse Foundation [announced the Project Sponsorship Initiative](https://blogs.eclipse.org/post/carmen-delgado/support-your-open-source-project-join-project-sponsorship-pilot). It's a pilot. Eligible Eclipse projects can now apply for their own collective on Open Collective, with Open Source Europe as the fiscal host. The projects decide how they spend their money. The Eclipse Foundation confirms the project is in good standing. Open Source Europe handles the money.
+
+The foundation takes care of the brand, the IP and the governance. The fiscal host takes care of the money.
+
+## Pick your mix
+
+There is no silver bullet, as usual. You are not bound to one structure. You can mix:
+
+```
+┌─────────────────────────────┐   ┌─────────────────────────────┐
+│  ONE FISCAL HOST            │   │  TWO FISCAL HOSTS           │
+│                             │   │                             │
+│  EndeavourOS                │   │  F-Droid                    │
+│  The PHP Foundation         │   │                             │
+└─────────────────────────────┘   └─────────────────────────────┘
+┌─────────────────────────────┐   ┌─────────────────────────────┐
+│  UMBRELLA FOUNDATION        │   │  YOUR OWN NON-PROFIT        │
+│  + FISCAL HOST              │   │  + FISCAL HOSTS             │
+│                             │   │                             │
+│  AsyncAPI with the Linux    │   │  The Tor Project            │
+│  Foundation, Eclipse        │   │                             │
+│  projects                   │   │                             │
+└─────────────────────────────┘   └─────────────────────────────┘
+```
+
+So to summarize:
+
+- focus on your project, your code, your docs and your community
+- give everything that is complex, costly and takes your time to someone who does it already
+- don't waste your time with a foundation from day one
